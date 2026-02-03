@@ -32,7 +32,7 @@ public class EventServiceImpl implements EventService {
 	public void sendEvent(Outbox outboxEvent) {
 		BaseEvent payload = utils.getEventPayload(outboxEvent);
 		String topic = kafkaTopicProperties.topics().OrderCreated().name();
-		String key = String.valueOf(payload.getOrderId());
+		String key = String.valueOf(payload.getCustomerId());
 	
 		kafkaTemplate.send(topic, key, payload);
 		processSentEvents(outboxEvent);

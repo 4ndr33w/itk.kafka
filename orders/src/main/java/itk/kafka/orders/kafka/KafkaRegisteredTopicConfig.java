@@ -25,4 +25,20 @@ public class KafkaRegisteredTopicConfig {
 				kafkaTopicProperties.topics().OrderCreated().partitions(),
 				kafkaTopicProperties.topics().OrderCreated().replicationFactor());
 	}
+	
+	@Bean
+	public NewTopic OrderPaidTopic() {
+		return new NewTopic(
+				kafkaTopicProperties.topics().OrderPaid().name(),
+				kafkaTopicProperties.topics().OrderPaid().partitions(),
+				kafkaTopicProperties.topics().OrderPaid().replicationFactor());
+	}
+	
+	@Bean
+	public NewTopic OrderSentTopic() {
+		return new NewTopic(
+				kafkaTopicProperties.topics().OrderSent().name(),
+				kafkaTopicProperties.topics().OrderSent().partitions(),
+				kafkaTopicProperties.topics().OrderSent().replicationFactor());
+	}
 }

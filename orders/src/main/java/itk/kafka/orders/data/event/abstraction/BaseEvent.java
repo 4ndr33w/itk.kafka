@@ -21,4 +21,5 @@ import java.util.UUID;
 public interface BaseEvent {
 	UUID getOrderId();
 	UUID getMessageId();
+	UUID getCustomerId();
 }

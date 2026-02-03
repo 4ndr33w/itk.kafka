@@ -12,7 +12,9 @@ public record KafkaTopicProperties(
 		Long messageLifetime
 ) {
 	public record Topics(
-			TopicConfig OrderCreated
+			TopicConfig OrderCreated,
+			TopicConfig OrderPaid,
+			TopicConfig OrderSent
 	) {}
 	
 	public record TopicConfig(

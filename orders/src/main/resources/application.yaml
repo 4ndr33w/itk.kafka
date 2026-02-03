@@ -67,4 +67,12 @@ kafka:
       name: ${KAFKA_ORDER_CREATED_TOPIC}
       partitions: 3
       replication-factor: 1
+    orderPaid:
+      name: ${KAFKA_ORDER_PAID_TOPIC}
+      partitions: 3
+      replication-factor: 1
+    orderSent:
+      name: ${KAFKA_ORDER_SENT_TOPIC}
+      partitions: 3
+      replication-factor: 1
   messageLifetime: 300000
