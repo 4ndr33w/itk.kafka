@@ -5,7 +5,7 @@ plugins {
 }
 
 group = 'itk.kafka'
-version = '0.0.1-SNAPSHOT'
+version = '0.0.1'
 description = 'Demo project for Spring Boot'
 
 java {
@@ -18,8 +18,50 @@ repositories {
 	mavenCentral()
 }
 
+ext {
+	mapstructVersion = '1.6.3'
+	lombokVersion = '1.18.38'
+	liquibaseVersion = '5.0.0'
+	micrometerVersion = '1.16.0'
+	postgreSqlVersion = '42.7.8'
+	janinoVersion = '3.1.12'
+	logbackEncoderVersion = '9.0'
+	shedlockVersion = '7.2.0'
+}
+
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter'
+
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.kafka:spring-kafka'
+
+	// monitoring
+	implementation "io.micrometer:micrometer-core:${micrometerVersion}"
+	implementation "io.micrometer:micrometer-registry-prometheus:${micrometerVersion}"
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+	// data
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	runtimeOnly "org.postgresql:postgresql:${postgreSqlVersion}"
+	implementation "org.liquibase:liquibase-core:${liquibaseVersion}"
+
+	// mapStruct
+	implementation "org.mapstruct:mapstruct:${mapstructVersion}"
+	implementation "org.mapstruct:mapstruct-processor:${mapstructVersion}"
+	annotationProcessor "org.mapstruct:mapstruct-processor:${mapstructVersion}"
+
+	// scheduler lock
+	implementation "net.javacrumbs.shedlock:shedlock-spring:${shedlockVersion}"
+	implementation "net.javacrumbs.shedlock:shedlock-provider-jdbc-template:${shedlockVersion}"
+
+	// logs
+	implementation "org.codehaus.janino:janino:${janinoVersion}"
+	implementation "net.logstash.logback:logstash-logback-encoder:${logbackEncoderVersion}"
+
+	// lombok
+	implementation "org.projectlombok:lombok:${lombokVersion}"
+	annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+	compileOnly "org.projectlombok:lombok:${lombokVersion}"
+
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
