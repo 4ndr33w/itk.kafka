@@ -1,3 +1,44 @@
 spring:
   application:
     name: payment
+
+  config:
+    import: optional:file:.env[.properties]
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVER_1},${KAFKA_BOOTSTRAP_SERVER_2},${KAFKA_BOOTSTRAP_SERVER_3}
+    streams:
+      application-id: ${KAFKA_STREAMS_APPLICATION_ID}
+      bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVER_1},${KAFKA_BOOTSTRAP_SERVER_2},${KAFKA_BOOTSTRAP_SERVER_3}
+      properties:
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: itk.kafka.payment.config.JsonSerdes
+        commit.interval.ms: 1000
+        state.dir: /tmp/kafka-streams
+        processing.guarantee: exactly_once_v2
+
+        spring.json.trusted.packages: "itk.kafka.orders.data.event"
+        spring.json.value.default.type: "itk.kafka.orders.data.event.abstraction.Event"
+        spring.json.type.mappings: "itk.kafka.orders.data.event.OrderCreatedEvent"
+        spring.json.use.type.headers: false
+        spring.json.remap.type.headers: false
+
+logging:
+  level:
+    root: INFO
+    org.springframework.jdbc.datasource.DriverManagerDataSource: INFO
+    org.springframework.orm.jpa: INFO
+    org.springframework.transaction: INFO
+    org.springframework.web: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, prometheus, metrics
+
+kafka:
+  topics:
+    orderCreated: ${KAFKA_ORDER_CREATED_TOPIC}
+    orderPayed: ${KAFKA_ORDER_PAYED_TOPIC}
+  messageLifetime: 300000
