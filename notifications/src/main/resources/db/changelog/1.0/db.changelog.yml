@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - include:
+      file: uuid-ossp.sql
+      relativeToChangelogFile: true
+  - include:
+      file: processed-events.sql
+      relativeToChangelogFile: true
+  - include:
+      file: shedlock.sql
+      relativeToChangelogFile: true
