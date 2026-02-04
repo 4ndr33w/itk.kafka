@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - include:
+      file: uuid-ossp.sql
+      relativeToChangelogFile: true
+  - include:
+      file: products.sql
+      relativeToChangelogFile: true
+  - include:
+      file: orders.sql
+      relativeToChangelogFile: true
+  - include:
+      file: order-products.sql
+      relativeToChangelogFile: true
+  - include:
+      file: outbox.sql
+      relativeToChangelogFile: true
+  - include:
+      file: shedlock.sql
+      relativeToChangelogFile: true

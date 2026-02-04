@@ -1,3 +1,78 @@
+server:
+  port: ${SERVER_PORT}
 spring:
   application:
     name: orders
+  config:
+    import: optional:file:.env[.properties]
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${POSTGRES_HOST}/${POSTGRES_DB}
+    username: ${POSTGRES_USERNAME}
+    password: ${POSTGRES_PASSWORD}
+
+  liquibase:
+    change-log: "classpath:db/changelog/db.changelog-master.yml"
+    enabled: ${LIQUIBASE_ENABLE:true}
+
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_AUTO}
+    properties:
+      hibernate:
+        show_sql: ${SHOW_SQL}
+        format_sql: ${SHOW_SQL}
+        use_sql_comments: true
+        jdbc:
+          time_zone: UTC
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVER_1},${KAFKA_BOOTSTRAP_SERVER_2},${KAFKA_BOOTSTRAP_SERVER_3}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: -1
+      retries: 5
+      properties:
+        retry.backoff.ms: 2000
+        delivery.timeout.ms: 120000
+        request.timeout.ms: 30000
+        max.in.flight.requests.per.connection: 5
+        enable.idempotence: true
+
+logging:
+  level:
+    org.springframework.jdbc.datasource.DriverManagerDataSource: DEBUG
+    org.springframework.orm.jpa: INFO
+    org.springframework.transaction: INFO
+    org.springframework.web: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, prometheus, metrics
+
+scheduler:
+  fixed-rate-ms: 1000
+  lock-at-most-for: 1500ms
+  lock-at-least-for: 500ms
+
+kafka:
+  topics:
+    orderCreated:
+      name: ${KAFKA_ORDER_CREATED_TOPIC}
+      partitions: 3
+      replication-factor: 1
+    orderPaid:
+      name: ${KAFKA_ORDER_PAID_TOPIC}
+      partitions: 3
+      replication-factor: 1
+    orderSent:
+      name: ${KAFKA_ORDER_SENT_TOPIC}
+      partitions: 3
+      replication-factor: 1
+  messageLifetime: 300000

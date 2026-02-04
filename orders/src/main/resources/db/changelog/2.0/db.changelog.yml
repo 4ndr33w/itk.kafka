@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: insert-products.sql
+      relativeToChangelogFile: true
